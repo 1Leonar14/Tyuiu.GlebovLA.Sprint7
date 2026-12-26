@@ -268,10 +268,10 @@ partial class FormMain_GLA
         tabStatistics_GLA.BackColor = Color.White;
         tabStatistics_GLA.Controls.Add(panelChart_GLA);
         tabStatistics_GLA.Controls.Add(panelTotals_GLA);
-        tabStatistics_GLA.Location = new Point(4, 37);
+        tabStatistics_GLA.Location = new Point(4, 40);
         tabStatistics_GLA.Name = "tabStatistics_GLA";
         tabStatistics_GLA.Padding = new Padding(12);
-        tabStatistics_GLA.Size = new Size(1172, 594);
+        tabStatistics_GLA.Size = new Size(192, 56);
         tabStatistics_GLA.TabIndex = 1;
         tabStatistics_GLA.Text = "Статистика";
         tabStatistics_GLA.ToolTipText = "Показатели по отобранным договорам";
@@ -282,7 +282,7 @@ partial class FormMain_GLA
         panelChart_GLA.Dock = DockStyle.Fill;
         panelChart_GLA.Location = new Point(12, 117);
         panelChart_GLA.Name = "panelChart_GLA";
-        panelChart_GLA.Size = new Size(1148, 465);
+        panelChart_GLA.Size = new Size(168, 0);
         panelChart_GLA.TabIndex = 0;
         // 
         // panelTotals_GLA
@@ -298,7 +298,7 @@ partial class FormMain_GLA
         panelTotals_GLA.Name = "panelTotals_GLA";
         panelTotals_GLA.RowCount = 1;
         panelTotals_GLA.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-        panelTotals_GLA.Size = new Size(1148, 105);
+        panelTotals_GLA.Size = new Size(168, 105);
         panelTotals_GLA.TabIndex = 1;
         // 
         // FormMain_GLA

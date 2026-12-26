@@ -39,6 +39,7 @@ public class DataService
             throw new FormatException("Введите сумму от 0 до 999 999 999 999,99 с точностью до копеек.");
         return money;
     }
+
     public static void Validate(Contract item)
     {
         if (string.IsNullOrWhiteSpace(item.Code) || string.IsNullOrWhiteSpace(item.Company)
@@ -61,6 +62,7 @@ public class DataService
             ParseMoney(person.Salary.ToString(CultureInfo.InvariantCulture));
         }
     }
+
     public static void CheckCode(IEnumerable<Contract> all, Contract candidate, Contract? previous)
     {
         Validate(candidate);
@@ -80,6 +82,7 @@ public class DataService
 
         return rows.ToList();
     }
+
     public List<Contract> SortData(IEnumerable<Contract> rows, string sortBy, bool descending, DateTime today)
     {
         Func<Contract, IComparable> key = sortBy switch
@@ -92,17 +95,20 @@ public class DataService
         var ordered = descending ? rows.OrderByDescending(key) : rows.OrderBy(key);
         return ordered.ThenBy(c => c.Code).ToList();
     }
+
     private static string SearchText(Contract c)
     {
         var people = c.Staff.Select(a => string.Join(" ", a.Number, a.FullName, a.Position, a.Phone, a.Address));
         return string.Join(" ", c.Code, c.Company, c.Kind, c.Notes, string.Join(" ", people));
     }
+
     public Statistics GetStatistics(IReadOnlyList<Contract> rows)
     {
         if (rows.Count == 0) return new Statistics(0, 0, 0, 0, 0);
         decimal total = rows.Sum(c => c.Amount);
         return new Statistics(rows.Count, total, decimal.Round(total / rows.Count, 2, MidpointRounding.AwayFromZero),
             rows.Min(c => c.Amount), rows.Max(c => c.Amount));
+    }
 
     public List<CategoryTotal> GroupByKind(IEnumerable<Contract> rows) =>
         rows.GroupBy(c => c.Kind, StringComparer.OrdinalIgnoreCase)
@@ -137,6 +143,7 @@ public class DataService
                     bool hasPerson = f.Skip(7).Any(v => !string.IsNullOrWhiteSpace(v));
                     if (!indices.TryGetValue(code, out int index))
                     {
+                        index = result.Count;
                         index = result.Count;
                         indices.Add(code, index);
                         result.Add(contract with { Staff = new List<Assignment>() });
