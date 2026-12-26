@@ -9,10 +9,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Remove="StatisticsView.resx" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\Tyuiu.GlebovLA.Sprint7.Project.V15.Lib\Tyuiu.GlebovLA.Sprint7.Project.V15.Lib.csproj" />
   </ItemGroup>
 

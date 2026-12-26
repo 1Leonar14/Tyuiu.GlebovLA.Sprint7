@@ -4,7 +4,6 @@ using Microsoft.VisualBasic.FileIO;
 
 namespace Tyuiu.GlebovLA.Sprint7.Project.V15.Lib;
 
-//Данные сотрудника на период его работы по конкретному договору.
 public record Assignment(string Number, string FullName, string Address, string Phone,
     string Position, decimal Salary, DateTime Start, DateTime End);
 
